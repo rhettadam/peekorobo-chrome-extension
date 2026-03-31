@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Peekorobo",
+  "version": "1.0.0",
+  "description": "Quick FRC team and event stats from the Peekorobo API — same data as peekorobo.com.",
+  "icons": {
+    "16": "assets/icon.png",
+    "48": "assets/icon.png",
+    "128": "assets/icon.png"
+  },
+  "action": {
+    "default_title": "Peekorobo",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon.png",
+      "48": "assets/icon.png",
+      "128": "assets/icon.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.peekorobo.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ]
+}

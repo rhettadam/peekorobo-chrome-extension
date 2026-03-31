@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peekorobo extension — settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <div class="head-brand">
+          <img class="head-logo" src="assets/icon.png" alt="" width="40" height="40" />
+          <h1>Peekorobo</h1>
+        </div>
+        <p class="sub">API key and base URL (same as the Discord bot and Swagger).</p>
+      </header>
+      <form id="form" class="card">
+        <label class="field">
+          <span class="label">API key</span>
+          <input
+            id="apiKey"
+            name="apiKey"
+            type="password"
+            autocomplete="off"
+            placeholder="X-API-Key from peekorobo.com/user"
+          />
+        </label>
+        <label class="field">
+          <span class="label">API base URL</span>
+          <input
+            id="apiBase"
+            name="apiBase"
+            type="url"
+            placeholder="https://www.peekorobo.com/api"
+          />
+          <span class="hint">No trailing slash. Use <code>http://127.0.0.1:8000</code> for local API.</span>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <p class="foot">
+        <a href="https://www.peekorobo.com/user" target="_blank" rel="noopener">Get an API key</a>
+        ·
+        <a href="https://www.peekorobo.com" target="_blank" rel="noopener">peekorobo.com</a>
+      </p>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

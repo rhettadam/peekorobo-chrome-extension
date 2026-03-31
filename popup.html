@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peekorobo</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <img class="logo" src="assets/icon.png" alt="" width="28" height="28" />
+          <span class="title">Peekorobo</span>
+        </div>
+        <a class="link-opts" href="#" id="openOptions" title="API key &amp; base URL">Settings</a>
+      </header>
+
+      <div id="banner" class="banner hidden" role="status"></div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="team" role="tab" aria-selected="true">Team</button>
+        <button type="button" class="tab" data-tab="event" role="tab" aria-selected="false">Event</button>
+        <button type="button" class="tab" data-tab="ping" role="tab" aria-selected="false">API</button>
+      </nav>
+
+      <section id="panel-team" class="panel active" role="tabpanel">
+        <form id="formTeam" class="row">
+          <label class="inline">
+            <span class="sr-only">Team number</span>
+            <input type="number" id="teamNum" min="1" max="99999" placeholder="Team #" value="254" />
+          </label>
+          <label class="inline narrow">
+            <span class="sr-only">Year (optional)</span>
+            <input type="number" id="teamYear" min="1992" max="2100" placeholder="Year" />
+          </label>
+          <button type="submit" class="btn primary">Load</button>
+        </form>
+        <div id="teamOut" class="out"></div>
+      </section>
+
+      <section id="panel-event" class="panel" role="tabpanel" hidden>
+        <form id="formEvent" class="row">
+          <label class="inline grow">
+            <span class="sr-only">Event key</span>
+            <input type="text" id="eventKey" placeholder="e.g. 2025txdal" autocomplete="off" />
+          </label>
+          <button type="submit" class="btn primary">Load</button>
+        </form>
+        <div id="eventOut" class="out"></div>
+      </section>
+
+      <section id="panel-ping" class="panel" role="tabpanel" hidden>
+        <p class="lead">Check that your API key works against the configured base URL.</p>
+        <button type="button" class="btn primary" id="btnPing">Ping API</button>
+        <div id="pingOut" class="out"></div>
+      </section>
+
+      <footer class="foot">
+        <a href="https://www.peekorobo.com" target="_blank" rel="noopener">peekorobo.com</a>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
