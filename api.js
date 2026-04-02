@@ -65,6 +65,31 @@ export async function teamLookup(teamNumber) {
   return apiFetch("/teams", { team_number: teamNumber, limit: 1 });
 }
 
+/** Search teams — optional: year, city, state_prov, country, district_key, next_team_number, limit (max 100). */
+export async function teamsSearch(params = {}) {
+  const p = { limit: 50, ...params };
+  return apiFetch("/teams", p);
+}
+
+/** Teams registered for an event (with nicknames and location). */
+export async function eventTeams(eventKey) {
+  return apiFetch(`/event/${encodeURIComponent(eventKey)}/teams`);
+}
+
+/** Single team's qualification ranking row at an event. */
+export async function eventTeamRanking(eventKey, teamNumber) {
+  return apiFetch(
+    `/event/${encodeURIComponent(eventKey)}/rankings/${encodeURIComponent(String(teamNumber))}`
+  );
+}
+
+/** One team's ACE/RAW breakdown for that event (path accepts `254` or `frc254`). */
+export async function teamEventPerf(eventKey, teamKey) {
+  return apiFetch(
+    `/event/${encodeURIComponent(eventKey)}/event_perfs/${encodeURIComponent(String(teamKey))}`
+  );
+}
+
 export async function teamEvents(teamNumber, year) {
   const params = {};
   if (year != null && year !== "") params.year = year;

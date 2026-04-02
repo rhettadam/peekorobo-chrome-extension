@@ -12,7 +12,7 @@
   --warn: #fee75c;
   --err: #ed4245;
   --radius: 10px;
-  --w: 400px;
+  --w: 440px;
   --font: system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -83,6 +83,10 @@ body {
   border: 1px solid rgba(237, 66, 69, 0.35);
   color: #f5a8aa;
   margin-bottom: 8px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .banner.hidden {
@@ -206,7 +210,7 @@ input:focus {
 }
 
 .out {
-  max-height: 520px;
+  max-height: 580px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -282,6 +286,22 @@ input:focus {
 .table-wrap {
   overflow-x: auto;
   margin-top: 6px;
+}
+
+.table-wrap--wide table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.table-wrap--dense th,
+.table-wrap--dense td {
+  font-size: 10px;
+  padding: 3px 5px;
+}
+
+.cell-mono code {
+  font-size: 10px;
+  word-break: break-all;
 }
 
 table {
@@ -441,4 +461,190 @@ th {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+.discover-block {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.discover-block:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.discover-h {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.discover-desc {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.discover-form {
+  margin-bottom: 8px;
+}
+
+.discover-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.discover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.discover-field.grow {
+  flex: 1;
+  min-width: 100px;
+}
+
+.discover-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.discover-field input {
+  width: 100%;
+}
+
+.discover-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.discover-out {
+  max-height: 280px;
+}
+
+.discover-snap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-quick {
+  margin-top: 8px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.quick-row:last-child {
+  margin-bottom: 0;
+}
+
+.quick-row .input-match-team {
+  flex: 1;
+  min-width: 120px;
+}
+
+.quick-row .input-event-team {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.team-charts,
+.event-charts-panel {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.chart-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 200px;
+  margin-bottom: 10px;
+}
+
+.chart-wrap--tall {
+  height: 240px;
+}
+
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.chart-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chart-label select,
+.chart-label input {
+  min-width: 120px;
+}
+
+.chart-empty {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.team-seasons-compact {
+  margin-bottom: 10px;
+}
+
+.team-season-table {
+  font-size: 11px;
+}
+
+.team-season-table th,
+.team-season-table td {
+  padding: 4px 6px;
+}
+
+.team-season-picker {
+  margin-top: 10px;
+}
+
+.team-season-detail-body {
+  margin-top: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.team-season-detail-body:empty {
+  display: none;
 }

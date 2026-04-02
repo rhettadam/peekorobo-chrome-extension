@@ -21,6 +21,7 @@
       <nav class="tabs" role="tablist">
         <button type="button" class="tab active" data-tab="team" role="tab" aria-selected="true">Team</button>
         <button type="button" class="tab" data-tab="event" role="tab" aria-selected="false">Event</button>
+        <button type="button" class="tab" data-tab="discover" role="tab" aria-selected="false">Discover</button>
         <button type="button" class="tab" data-tab="ping" role="tab" aria-selected="false">API</button>
       </nav>
 
@@ -50,6 +51,74 @@
         <div id="eventOut" class="out"></div>
       </section>
 
+      <section id="panel-discover" class="panel" role="tabpanel" hidden>
+        <div class="discover-block">
+          <h2 class="discover-h">Browse events</h2>
+          <p class="discover-desc">List events for a season; filter by state or district.</p>
+          <form id="formDiscoverEvents" class="discover-form">
+            <div class="discover-grid">
+              <label class="discover-field">
+                <span class="discover-label">Year</span>
+                <input type="number" id="discYearEv" min="1992" max="2100" value="2025" required />
+              </label>
+              <label class="discover-field">
+                <span class="discover-label">State (optional)</span>
+                <input type="text" id="discStateEv" placeholder="TX" maxlength="8" autocomplete="off" />
+              </label>
+              <label class="discover-field grow">
+                <span class="discover-label">District (optional)</span>
+                <input type="text" id="discDistEv" placeholder="2025tx" autocomplete="off" />
+              </label>
+            </div>
+            <button type="submit" class="btn primary">Load events</button>
+          </form>
+          <div id="discoverEventsOut" class="out discover-out"></div>
+        </div>
+        <div class="discover-block">
+          <h2 class="discover-h">Find teams</h2>
+          <p class="discover-desc">Teams matching location filters; optional year limits to teams with that season on record.</p>
+          <form id="formDiscoverTeams" class="discover-form">
+            <div class="discover-grid">
+              <label class="discover-field">
+                <span class="discover-label">Year (optional)</span>
+                <input type="number" id="discYearTm" min="1992" max="2100" placeholder="Any" />
+              </label>
+              <label class="discover-field">
+                <span class="discover-label">State</span>
+                <input type="text" id="discStateTm" placeholder="TX" maxlength="8" autocomplete="off" />
+              </label>
+              <label class="discover-field grow">
+                <span class="discover-label">District</span>
+                <input type="text" id="discDistTm" placeholder="2025tx" autocomplete="off" />
+              </label>
+            </div>
+            <div class="discover-actions">
+              <button type="submit" class="btn primary" id="btnDiscoverTeams">Search</button>
+              <button type="button" class="btn-ghost" id="btnDiscoverTeamsMore" disabled>More</button>
+            </div>
+          </form>
+          <div id="discoverTeamsOut" class="out discover-out"></div>
+        </div>
+        <div class="discover-block">
+          <h2 class="discover-h">Event + team</h2>
+          <p class="discover-desc">Qualification rank and ACE/RAW for one team at one event.</p>
+          <form id="formDiscoverSnap" class="discover-form">
+            <div class="discover-grid">
+              <label class="discover-field grow">
+                <span class="discover-label">Event key</span>
+                <input type="text" id="discSnapEvent" placeholder="2025txdal" autocomplete="off" required />
+              </label>
+              <label class="discover-field">
+                <span class="discover-label">Team #</span>
+                <input type="number" id="discSnapTeam" min="1" max="99999" required />
+              </label>
+            </div>
+            <button type="submit" class="btn primary">Load</button>
+          </form>
+          <div id="discoverSnapOut" class="out discover-out"></div>
+        </div>
+      </section>
+
       <section id="panel-ping" class="panel" role="tabpanel" hidden>
         <p class="lead">Check that your API key works against the configured base URL.</p>
         <button type="button" class="btn primary" id="btnPing">Ping API</button>
@@ -60,6 +129,7 @@
         <a href="https://www.peekorobo.com" target="_blank" rel="noopener">peekorobo.com</a>
       </footer>
     </div>
+    <script src="vendor/chart.umd.min.js"></script>
     <script type="module" src="popup.js"></script>
   </body>
 </html>

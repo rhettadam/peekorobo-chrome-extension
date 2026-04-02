@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Peekorobo",
-  "version": "1.0.0",
+  "version": "1.3.2",
   "description": "Quick FRC team and event stats from the Peekorobo API — same data as peekorobo.com.",
   "icons": {
     "16": "assets/icon.png",
